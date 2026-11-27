@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+:root {
+  --bg-main: #0a0a0a;        
+  --bg-card: #14090c;        
+  --primary: #9f1239;        /* Deep Maroon matching your image */
+  --primary-hover: #be123c;  
+  --text-main: #ffffff;
+  --text-muted: #a1a1aa;
+  --border-color: #2a181c;   
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-serif {
+  font-family: var(--font-playfair), serif;
+}
+
+.glass-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: #4a1c26;
+  box-shadow: 0 10px 30px -10px rgba(159, 18, 57, 0.2);
+}
+
+/* Image Mask to fade bottom without frame */
+.image-mask {
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-main); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
