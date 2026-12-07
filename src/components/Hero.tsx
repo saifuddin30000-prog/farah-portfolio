@@ -58,8 +58,11 @@ export default function Hero() {
         <div className="absolute w-[350px] h-[350px] md:w-[450px] md:h-[450px] rounded-full border border-dashed border-[var(--primary)]/40 animate-[spin_30s_linear_infinite]"></div>
         <div className="absolute w-[280px] h-[280px] md:w-[380px] md:h-[380px] rounded-full border border-[var(--border-color)] border-t-[var(--primary)] border-b-[var(--primary)] animate-[spin_15s_linear_infinite_reverse]"></div>
         <div className="relative w-52 h-52 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-[#0a0a0c] z-10 shadow-2xl group">
-          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop" alt="Farah" className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110" />
-        </div>
+  {/* Yahan apni file ka exact naam likhein (agar .png hai to .png) */}
+  <img 
+    src="/profile.jpg" alt="Farah" className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110" 
+  />
+</div>
         <div className="absolute top-10 right-10 md:top-20 md:right-12 bg-[#14090c]/90 backdrop-blur-md border border-[var(--border-color)] px-4 py-2 rounded-xl text-sm font-medium z-20 animate-bounce shadow-xl shadow-black/50">
           <span className="text-[var(--primary)] font-bold">AI</span> Enthusiast
         </div>

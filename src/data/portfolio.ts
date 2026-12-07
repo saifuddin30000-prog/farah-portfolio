@@ -6,9 +6,9 @@ export const portfolioData = {
   description: "I build intelligent solutions by combining Artificial Intelligence with modern web technologies.",
   
   // YAHAN APNI ASLI DETAILS DALEIN
-  email: "saifuddin30000@gmail.com",
-  github: "https://github.com/saifuddin30000", 
-  linkedin: "https://www.linkedin.com/in/aapka-linkedin-profile", // Apna asli LinkedIn URL dalein
+  email: "saifuddin30000@gmail.com", // Apna email address dalein
+  github: "https://github.com/saifuddin30000-prog", // Yahan -prog add karein
+  linkedin: "https://www.linkedin.com/in/farah-saifuddin-1523a743b", // Apni browser history se asli link copy karein
   whatsapp: "031833997059", // Apna WhatsApp number dalein (Country code ke sath, bina + ke. Jaise 923001234567)
 
   skills: [
