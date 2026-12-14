@@ -60,8 +60,10 @@ export default function Hero() {
         <div className="relative w-52 h-52 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-[#0a0a0c] z-10 shadow-2xl group">
   {/* Yahan apni file ka exact naam likhein (agar .png hai to .png) */}
   <img 
-    src="/profile.jpg" alt="Farah" className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110" 
-  />
+  src="/profile.png" // (ya jo bhi aapki file ka naam hai)
+  alt="Farah" 
+  className="w-full h-full object-cover object-[35%_50%] transition-transform duration-700 group-hover:scale-110" 
+/>
 </div>
         <div className="absolute top-10 right-10 md:top-20 md:right-12 bg-[#14090c]/90 backdrop-blur-md border border-[var(--border-color)] px-4 py-2 rounded-xl text-sm font-medium z-20 animate-bounce shadow-xl shadow-black/50">
           <span className="text-[var(--primary)] font-bold">AI</span> Enthusiast
