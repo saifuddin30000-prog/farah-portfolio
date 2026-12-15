@@ -1,8 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
-import { Star, Loader2, Code2, Terminal, FileCode, FolderGit2, ExternalLink } from "lucide-react";
+import { Star, Loader2, Code2, Terminal, FileCode, FolderGit2, ExternalLink, ArrowUpRight, Globe } from "lucide-react";
 
-// Language ke hisaab se icon return karne ka function (baaki projects ke liye)
 const getLanguageIcon = (lang: string) => {
   switch (lang?.toLowerCase()) {
     case "typescript":
@@ -53,24 +52,20 @@ export default function Projects() {
       ) : (
         <div className="grid md:grid-cols-2 gap-8">
           {repos.map((repo, i) => {
-            // Check karte hain ke kya yeh aapki portfolio repository hai?
             const isPortfolioProject = repo.name.toLowerCase().includes("farah portfolio");
+            
+            // Agar portfolio project hai aur homepage khali hai, to uski live Vercel link laga dein
+            const liveUrl = repo.homepage || (isPortfolioProject ? "https://farah-portfolio-blond.vercel.app" : "");
 
             return (
-              <a 
+              <div 
                 key={i} 
-                href={repo.url}
-                target="_blank" 
-                rel="noreferrer"
-                className="glass-card rounded-2xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 flex flex-col cursor-pointer"
+                className="glass-card rounded-2xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 flex flex-col"
               >
-                {/* Project Banner Area */}
+                {/* Project Banner */}
                 <div className="relative h-48 bg-[#14090c] border-b border-[var(--border-color)] flex items-center justify-center group-hover:bg-[#1a0b10] transition-colors duration-300 overflow-hidden">
-                   
-                   {/* Background Glow */}
                    <div className="absolute inset-0 bg-[var(--primary)] blur-[80px] opacity-10 group-hover:opacity-20 transition-opacity duration-500"></div>
                    
-                   {/* Agar Portfolio project hai, to Logo dikhayein, warna Language icon */}
                    <div className="relative z-10 transform group-hover:scale-110 transition-transform duration-500 flex flex-col items-center gap-3">
                       {isPortfolioProject ? (
                         <>
@@ -84,27 +79,54 @@ export default function Projects() {
                 </div>
                 
                 <div className="p-6 flex flex-col flex-1">
-                  <h3 className="text-2xl font-serif font-bold mb-3 capitalize group-hover:text-[var(--primary)] transition-colors">{repo.name.replace(/-/g, ' ')}</h3>
+                  <h3 className="text-2xl font-serif font-bold mb-3 capitalize group-hover:text-[var(--primary)] transition-colors">
+                    {repo.name}
+                  </h3>
                   <p className="text-[var(--text-muted)] font-light text-sm mb-6 line-clamp-2 flex-1">
                     {repo.description}
                   </p>
                   
-                  <div className="flex items-center justify-between border-t border-[var(--border-color)] pt-4 mt-auto">
-                    <div className="flex items-center gap-4">
-                      <span className="text-xs font-medium px-2.5 py-1 bg-[#14090c] border border-[var(--border-color)] rounded-md text-gray-300">
-                        {repo.language || "Code"}
-                      </span>
-                      <span className="flex items-center gap-1 text-xs text-[var(--text-muted)]">
-                        <Star size={14} /> {repo.stars}
-                      </span>
+                  {/* Bottom Meta & Buttons */}
+                  <div className="flex flex-col gap-4 border-t border-[var(--border-color)] pt-4 mt-auto">
+                    
+                    {/* Language & Stars */}
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <span className="text-xs font-medium px-2.5 py-1 bg-[#14090c] border border-[var(--border-color)] rounded-md text-gray-300">
+                          {repo.language || "Code"}
+                        </span>
+                        <span className="flex items-center gap-1 text-xs text-[var(--text-muted)]">
+                          <Star size={14} /> {repo.stars}
+                        </span>
+                      </div>
                     </div>
-                    {/* View Code Link with External Icon */}
-                    <div className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--primary)] group-hover:text-white transition-colors">
-                      View Code <ExternalLink size={14} />
+
+                    {/* Action Buttons: View Project + View Code */}
+                    <div className="flex items-center gap-2 pt-1">
+                      {liveUrl && (
+                        <a 
+                          href={liveUrl} 
+                          target="_blank" 
+                          rel="noreferrer"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3 py-2.5 rounded-lg bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white transition-colors"
+                        >
+                          <Globe size={14} /> View Project
+                        </a>
+                      )}
+                      
+                      <a 
+                        href={repo.url} 
+                        target="_blank" 
+                        rel="noreferrer"
+                        className={`${liveUrl ? "flex-1" : "w-full"} inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3 py-2.5 rounded-lg bg-[#14090c] border border-[var(--border-color)] hover:border-[var(--primary)] text-gray-200 hover:text-white transition-colors`}
+                      >
+                        <ExternalLink size={14} /> View Code
+                      </a>
                     </div>
+
                   </div>
                 </div>
-              </a>
+              </div>
             );
           })}
         </div>
