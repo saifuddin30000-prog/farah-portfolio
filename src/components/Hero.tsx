@@ -22,9 +22,14 @@ export default function Hero() {
           <a href="#projects" className="px-8 py-3.5 bg-[var(--primary)] hover:bg-[var(--primary-hover)] rounded-full font-medium flex items-center gap-2 transition-colors">
             View My Projects <ArrowRight size={18} />
           </a>
-          <a href="/resume.pdf" download className="px-8 py-3.5 border border-[var(--primary)] text-white hover:bg-[var(--primary)]/10 rounded-full font-medium flex items-center gap-2 transition-colors">
-            Download CV <Download size={18} />
-          </a>
+          <a 
+  href="/Farah_Saifuddin_CV.pdf" 
+  target="_blank"
+  rel="noreferrer"
+  className="px-8 py-3.5 border border-[var(--primary)] text-white hover:bg-[var(--primary)]/10 rounded-full font-medium flex items-center gap-2 transition-colors"
+>
+  Download CV / Resume <Download size={18} />
+</a>
         </div>
         
         {/* SOCIAL ICONS (Email ki jagah WhatsApp) */}
