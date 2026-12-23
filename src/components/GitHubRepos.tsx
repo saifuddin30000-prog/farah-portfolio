@@ -13,6 +13,17 @@ import {
   Lock,
 } from "lucide-react";
 
+interface Repo {
+  name: string;
+  rawName?: string;
+  description: string;
+  stars: number;
+  language: string;
+  url: string;
+  homepage: string;
+  isPrivate: boolean;
+}
+
 const getLanguageIcon = (lang: string) => {
   switch (lang?.toLowerCase()) {
     case "typescript":
@@ -30,7 +41,7 @@ const getLanguageIcon = (lang: string) => {
 };
 
 export default function Projects() {
-  const [repos, setRepos] = useState<any[]>([]);
+  const [repos, setRepos] = useState<Repo[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -79,9 +90,11 @@ export default function Projects() {
                 key={i}
                 className="glass-card rounded-2xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 flex flex-col"
               >
+                {/* Banner */}
                 <div className="relative h-48 bg-[#14090c] border-b border-[var(--border-color)] flex items-center justify-center group-hover:bg-[#1a0b10] transition-colors duration-300 overflow-hidden">
                   <div className="absolute inset-0 bg-[var(--primary)] blur-[80px] opacity-10 group-hover:opacity-20 transition-opacity duration-500"></div>
 
+                  {/* Private Badge */}
                   {repo.isPrivate && (
                     <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-black/60 border border-white/10 text-gray-300 backdrop-blur-md">
                       <Lock size={12} /> Private
@@ -126,6 +139,7 @@ export default function Projects() {
                       </div>
                     </div>
 
+                    {/* Buttons */}
                     <div className="flex items-center gap-2 pt-1">
                       {liveUrl && (
                         <a

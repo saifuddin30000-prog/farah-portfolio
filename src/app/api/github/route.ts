@@ -19,7 +19,7 @@ export async function GET() {
         description: repo.description || "No description provided.",
         stars: repo.stargazers_count,
         language: repo.language || "Code",
-        // Private repo ka URL frontend ko nahi bhejna
+        // Private repo ka URL frontend ko bhejne ki zaroorat nahi
         url: repo.private ? "" : repo.html_url,
         homepage: repo.homepage || "",
         isPrivate: repo.private,
