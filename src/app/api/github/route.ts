@@ -19,7 +19,8 @@ export async function GET() {
         description: repo.description || "No description provided.",
         stars: repo.stargazers_count,
         language: repo.language || "Code",
-        url: repo.html_url,
+        // Private repo ka URL frontend ko nahi bhejna
+        url: repo.private ? "" : repo.html_url,
         homepage: repo.homepage || "",
         isPrivate: repo.private,
       }));
