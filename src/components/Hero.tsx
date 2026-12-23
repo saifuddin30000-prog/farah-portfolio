@@ -27,8 +27,7 @@ export default function Hero() {
   target="_blank"
   rel="noreferrer"
   className="px-8 py-3.5 border border-[var(--primary)] text-white hover:bg-[var(--primary)]/10 rounded-full font-medium flex items-center gap-2 transition-colors"
->
-  Download CV / Resume <Download size={18} />
+>Download CV / Resume <Download size={18} />
 </a>
         </div>
         
